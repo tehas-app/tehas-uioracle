@@ -53,6 +53,15 @@ check(m['$schema'] == s['$id'] and set(m) == set(s['required']), 'Schema mismatc
 check('/main/' not in s['$id'] and not re.search(r'/[0-9a-f]{40}/', s['$id']),
       'schema $id names a ref: ' + s['$id'])
 check(m['$schema'] == s['$id'], 'Example manifest $schema does not equal the schema $id')
+
+# The identity is deliberately unfetchable (it names no ref, and github.com serves 404
+# for it), so the only way a reader or a tool gets the schema bytes is a link. An agent
+# handed a product manifest with nothing to validate against had no route here at all:
+# llms.txt did not mention the schema, and no document in the tree linked a fetchable
+# schema URL. The entry point must carry one.
+llms = (root / 'llms.txt').read_text(encoding='utf8')
+check('schema/manifest.schema.json' in llms,
+      'llms.txt does not route to the manifest schema: nothing links fetchable schema bytes')
 check(m['delivery'] == 'export' and len(m['skills']) == 4, 'Check example defaults')
 example = (root / 'examples/category.md').read_text()
 check(m['views'][0]['url'] in example and m['repository'] in example, 'Example mismatch')

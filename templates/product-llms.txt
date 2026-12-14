@@ -11,7 +11,7 @@ Use https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/templates/is
 
 State this product's mount root — the URL every relative link in a copy resolves against — so a view path in the manifest is an exact address rather than half one.
 
-Write the manifest's `$schema` verbatim as the schema document's own `$id`. Do not rebuild it from a pinned raw URL: `$id` is an identity a validator compares, while the links above are the pinned bytes you read. They are different jobs.
+Write the manifest's `$schema` verbatim as the schema document's own `$id`. Do not rebuild it from a pinned raw URL: `$id` is an identity a validator compares, while the links above are the pinned bytes you read. They are different jobs. Because that `$id` names no ref it is not fetchable — an agent told to validate the manifest gets the schema bytes from the toolkit entry point's own schema link, and says so in your instructions too.
 
 Use this product's exact view URLs, component conventions and data sources. Preserve all unrelated behavior and appearance. Report missing data contracts. Distinguish user decisions from observations, proposals and open questions.
 

@@ -4,7 +4,7 @@ Reusable guidance for editing prototypes and handing changes to an implementatio
 
 ## This toolkit's own revision
 
-Toolkit version 1.1.0 (see VERSION). Every link below names one ref. A product that needs a reproducible release pins them all to the same commit SHA at once — mixing `main` with a SHA serves two toolkit revisions from one document.
+Toolkit version 1.1.1 (see VERSION). Every link below names one ref. A product that needs a reproducible release pins them all to the same commit SHA at once — mixing `main` with a SHA serves two toolkit revisions from one document.
 
 ## Editing a prototype
 
@@ -23,6 +23,9 @@ Read [Implementation handoff](https://raw.githubusercontent.com/tehas-app/tehas-
 
 - [Product instructions](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/templates/product-llms.txt)
 - [Product manifest example](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/templates/manifest.json)
+- [Manifest schema](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/schema/manifest.schema.json) — JSON Schema 2020-12, the bytes a validator needs
 - [Worked issue](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/examples/category.md)
+
+To validate a product manifest: its `$schema` states which schema it conforms to and must equal the schema document's own `$id` verbatim. That `$id` names no ref on purpose, so **it is not a URL you can fetch** — `github.com/tehas-app/tehas-uioracle/schema/manifest.schema.json` answers 404. Fetch the schema from the pinned link above (or the same path under a pinned tag or SHA) and validate against those bytes, while comparing `$schema` to `$id` as strings. Pinning says which bytes you read; identity says which schema a document claims to conform to.
 
 The hosting repository is not a default product issue destination. Follow the user's requested delivery mode and authorized scope.
