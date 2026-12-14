@@ -44,10 +44,10 @@
           },
           "url": {
             "description": "The view's address. An absolute URI when the product knows its own host at build time; a path under the product's mount root otherwise, which is exact as long as the product's llms.txt states that root. A prototype meant to be copied to file:// usually cannot know its host and must not invent one.",
-            "oneOf": [
+            "anyOf": [
               {
                 "type": "string",
-                "format": "uri"
+                "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*://[^ ]*$"
               },
               {
                 "type": "string",
