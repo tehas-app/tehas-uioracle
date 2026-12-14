@@ -39,3 +39,5 @@ Run `python3 scripts/check.py` from the extracted root. It resolves every public
 ## Revision
 
 `VERSION` is this toolkit's version, and `llms.txt` names it. A product that pins toolkit links to a commit SHA gets both the number and the bytes; a product on `main` gets the number only. Release discipline is one rule: bump `VERSION`, update the line in `llms.txt`, and `scripts/check.py` refuses the two drifting apart.
+
+**A published tag is never moved.** Products pin links to it, and the raw file host caches a tag path — retagging the same number serves old bytes at a URL that looks current. A fix gets a new tag.
