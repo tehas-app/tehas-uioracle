@@ -1,0 +1,28 @@
+# Tehas UI Oracle
+
+Reusable guidance for editing prototypes and handing changes to an implementation team. Read the product's own view, asset and data instructions alongside these files.
+
+## This toolkit's own revision
+
+Toolkit version 1.0.0 (see VERSION). Every link below names one ref. A product that needs a reproducible release pins them all to the same commit SHA at once — mixing `main` with a SHA serves two toolkit revisions from one document.
+
+## Editing a prototype
+
+Read [Visual fidelity](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/visual-fidelity/SKILL.md) before making a change. Preserve unrelated UI and record evidence of what was tested.
+
+Then use the surface you are actually changing:
+
+- [Edit markup](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/edit-markup/SKILL.md) — presentation in the shipped markup, markers and generated assets intact.
+- [Edit data](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/edit-data/SKILL.md) — fixture values, with ids and view URLs still resolving.
+
+## Exporting a ticket, specification or implementation handoff
+
+Read [Implementation handoff](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/implementation-handoff/SKILL.md) and use the [issue template](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/templates/issue.md). Include agreed corrections, rejected approaches and unresolved decisions. Generate Markdown even if the target repository is inaccessible.
+
+## Integration
+
+- [Product instructions](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/templates/product-llms.txt)
+- [Product manifest example](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/templates/manifest.json)
+- [Worked issue](https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/examples/category.md)
+
+The hosting repository is not a default product issue destination. Follow the user's requested delivery mode and authorized scope.

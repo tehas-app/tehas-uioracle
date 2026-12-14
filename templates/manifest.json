@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/schema/manifest.schema.json",
+  "version": 1,
+  "product": "Example Catalog",
+  "revision": null,
+  "repository": "example-org/example-product",
+  "delivery": "export",
+  "views": [
+    {
+      "module": "catalog",
+      "url": "https://example.org/prototype/catalog/?module=catalog#/items/42"
+    }
+  ],
+  "skills": {
+    "implementation_handoff": "https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/implementation-handoff/SKILL.md",
+    "visual_fidelity": "https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/visual-fidelity/SKILL.md",
+    "edit_markup": "https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/edit-markup/SKILL.md",
+    "edit_data": "https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/edit-data/SKILL.md"
+  },
+  "documentation": {
+    "design_system": null,
+    "data_contracts": null,
+    "issue_template": "https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/templates/issue.md"
+  }
+}

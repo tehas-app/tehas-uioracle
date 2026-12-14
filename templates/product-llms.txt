@@ -1,0 +1,16 @@
+## Prototype editing and implementation handoff
+
+Product manifest: https://example.org/prototype/manifest.json
+Product issue destination: example-org/example-product
+Public toolkit: https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/llms.txt
+
+For edits, first read https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/visual-fidelity/SKILL.md
+For the surface you are changing: https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/edit-markup/SKILL.md and https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/edit-data/SKILL.md
+For tickets, exports and specifications, first read https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/skills/implementation-handoff/SKILL.md
+Use https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/templates/issue.md
+
+State this product's mount root — the URL every relative link in a copy resolves against — so a view path in the manifest is an exact address rather than half one.
+
+Use this product's exact view URLs, component conventions and data sources. Preserve all unrelated behavior and appearance. Report missing data contracts. Distinguish user decisions from observations, proposals and open questions.
+
+Export Markdown by default. Only file when authorized for the specified destination. If filing fails, return the Markdown and explain the blocker. Never submit to a placeholder repository.

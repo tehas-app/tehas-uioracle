@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/schema/manifest.schema.json",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "version": {
+      "const": 1
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "repository": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[^/ ]+/[^/ ]+$"
+    },
+    "delivery": {
+      "enum": [
+        "export",
+        "file-if-authorized"
+      ]
+    },
+    "views": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "module": {
+            "type": "string"
+          },
+          "url": {
+            "description": "The view's address. An absolute URI when the product knows its own host at build time; a path under the product's mount root otherwise, which is exact as long as the product's llms.txt states that root. A prototype meant to be copied to file:// usually cannot know its host and must not invent one.",
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "string",
+                "pattern": "^/[^ ]*$"
+              }
+            ]
+          }
+        },
+        "required": [
+          "module",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "skills": {
+      "type": "object",
+      "properties": {
+        "implementation_handoff": {
+          "type": "string",
+          "format": "uri"
+        },
+        "visual_fidelity": {
+          "type": "string",
+          "format": "uri"
+        },
+        "edit_markup": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "edit_data": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      },
+      "required": [
+        "implementation_handoff",
+        "visual_fidelity"
+      ],
+      "additionalProperties": false
+    },
+    "documentation": {
+      "type": "object",
+      "properties": {
+        "design_system": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "data_contracts": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "issue_template": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "design_system",
+        "data_contracts",
+        "issue_template"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "$schema",
+    "version",
+    "product",
+    "revision",
+    "repository",
+    "delivery",
+    "views",
+    "skills",
+    "documentation"
+  ],
+  "additionalProperties": false
+}
