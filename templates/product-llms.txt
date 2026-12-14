@@ -11,6 +11,8 @@ Use https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/templates/is
 
 State this product's mount root — the URL every relative link in a copy resolves against — so a view path in the manifest is an exact address rather than half one.
 
+Write the manifest's `$schema` verbatim as the schema document's own `$id`. Do not rebuild it from a pinned raw URL: `$id` is an identity a validator compares, while the links above are the pinned bytes you read. They are different jobs.
+
 Use this product's exact view URLs, component conventions and data sources. Preserve all unrelated behavior and appearance. Report missing data contracts. Distinguish user decisions from observations, proposals and open questions.
 
 Export Markdown by default. Only file when authorized for the specified destination. If filing fails, return the Markdown and explain the blocker. Never submit to a placeholder repository.

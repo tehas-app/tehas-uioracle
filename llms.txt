@@ -4,7 +4,7 @@ Reusable guidance for editing prototypes and handing changes to an implementatio
 
 ## This toolkit's own revision
 
-Toolkit version 1.0.1 (see VERSION). Every link below names one ref. A product that needs a reproducible release pins them all to the same commit SHA at once — mixing `main` with a SHA serves two toolkit revisions from one document.
+Toolkit version 1.1.0 (see VERSION). Every link below names one ref. A product that needs a reproducible release pins them all to the same commit SHA at once — mixing `main` with a SHA serves two toolkit revisions from one document.
 
 ## Editing a prototype
 

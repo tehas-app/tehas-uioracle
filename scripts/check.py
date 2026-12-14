@@ -45,6 +45,14 @@ check(resolved > 0, 'No toolkit self-link found: nothing here routes to this rep
 m = json.loads((root / 'templates/manifest.json').read_text())
 s = json.loads((root / 'schema/manifest.schema.json').read_text())
 check(m['$schema'] == s['$id'] and set(m) == set(s['required']), 'Schema mismatch')
+
+# $id is an identity, and a validator that resolves by $id compares identities rather
+# than fetch URLs. An $id naming one ref can never equal the value a product pinning a
+# different ref writes, so the identity must name no ref at all — while the links a
+# product follows to *read* the toolkit stay pinned, which is what `refs` above checks.
+check('/main/' not in s['$id'] and not re.search(r'/[0-9a-f]{40}/', s['$id']),
+      'schema $id names a ref: ' + s['$id'])
+check(m['$schema'] == s['$id'], 'Example manifest $schema does not equal the schema $id')
 check(m['delivery'] == 'export' and len(m['skills']) == 4, 'Check example defaults')
 example = (root / 'examples/category.md').read_text()
 check(m['views'][0]['url'] in example and m['repository'] in example, 'Example mismatch')

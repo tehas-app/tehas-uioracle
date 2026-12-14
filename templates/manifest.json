@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/tehas-app/tehas-uioracle/main/schema/manifest.schema.json",
+  "$schema": "https://github.com/tehas-app/tehas-uioracle/schema/manifest.schema.json",
   "version": 1,
   "product": "Example Catalog",
   "revision": null,
